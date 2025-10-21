@@ -65,21 +65,21 @@ peft_config = LoraConfig(
     task_type="CAUSAL_LM"
 )
 
-# =============== 检查是否有已保存的 checkpoint ===============
-checkpoint_dirs = sorted(Path(OUTPUT_DIR).glob("checkpoint-*"), key=lambda x: int(x.name.split("-")[1]))
-start_epoch = 0
-resume_from_checkpoint = None
+# # =============== 检查是否有已保存的 checkpoint ===============
+# checkpoint_dirs = sorted(Path(OUTPUT_DIR).glob("checkpoint-*"), key=lambda x: int(x.name.split("-")[1]))
+# start_epoch = 0
+# resume_from_checkpoint = None
 
-if checkpoint_dirs:
-    latest_checkpoint = str(checkpoint_dirs[-1])
-    resume_from_checkpoint = latest_checkpoint
-    # 从 checkpoint 名称推断已训练的 epoch（假设每 epoch 保存一次）
-    steps = int(checkpoint_dirs[-1].name.split("-")[1])
-    steps_per_epoch = len(dataset) // (BATCH_SIZE * 8)  # gradient_accumulation_steps=8
-    start_epoch = steps // steps_per_epoch
-    print(f"📂 恢复训练从 checkpoint: {latest_checkpoint} (Epoch {start_epoch})")
-else:
-    print("🆕 从头开始训练")
+# if checkpoint_dirs:
+#     latest_checkpoint = str(checkpoint_dirs[-1])
+#     resume_from_checkpoint = latest_checkpoint
+#     # 从 checkpoint 名称推断已训练的 epoch（假设每 epoch 保存一次）
+#     steps = int(checkpoint_dirs[-1].name.split("-")[1])
+#     steps_per_epoch = len(dataset) // (BATCH_SIZE * 8)  # gradient_accumulation_steps=8
+#     start_epoch = steps // steps_per_epoch
+#     print(f"📂 恢复训练从 checkpoint: {latest_checkpoint} (Epoch {start_epoch})")
+# else:
+#     print("🆕 从头开始训练")
 
 # =============== 训练配置 ===============
 training_args = TrainingArguments(
@@ -110,8 +110,8 @@ trainer = SFTTrainer(
 )
 
 # =============== 开始训练 ===============
-print(f"🚀 开始训练 (Epochs: {start_epoch} -> {NUM_EPOCHS})")
-trainer.train(resume_from_checkpoint=resume_from_checkpoint)
+
+trainer.train()
 
 # =============== 保存最终模型 ===============
 final_output = os.path.join(OUTPUT_DIR, "final_model")
