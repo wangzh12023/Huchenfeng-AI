@@ -1,3 +1,10 @@
+*.sh
+models
+qwen2.5-huchenfeng-lora
+train_model_v1.py
+wandb
+
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
